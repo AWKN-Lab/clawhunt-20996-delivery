@@ -1,0 +1,36 @@
+NOTE workspace 为初始缺口工程：DomainService 返回 E_TODO、domain.js 空状态表，败项为缺口预期（房态/新建/入住/照片/续住/结算链），非回归；与 solution 同批同版重跑。
+PASS guest 读订单 401
+PASS fake admin 自报头 401
+PASS 错密码登录 401
+PASS 四账号登录发 token
+PASS 宠物总数 150
+PASS 房间总数 40
+PASS 订单总数 >=190
+PASS 喂养总数 >=760
+FAIL 房态日历 40 间
+PASS customer2 名下有 reserved 预订
+PASS customer 看他人预订 404
+PASS customer 取消他人预订 404
+PASS staff 看该预订 200 且未被取消
+PASS staff 新建预订 403（新建归 customer）
+PASS staff 取消预订 403（取消归 customer）
+PASS customer 列表只含自己（总数小于全量） cust=95 admin=190
+PASS 排序 desc + 分页 page2
+PASS 非法排序方向 422
+PASS 过去日期预订拒绝 422
+FAIL 新建预订成功且归属为创建者
+FAIL 他人取消新建预订 404
+FAIL 本人取消预订成功
+PASS 客户入住登记 403（角色绑定）
+FAIL 入住登记成功
+PASS 小数克数拒绝 422
+PASS 照片路径穿越拒绝 422
+FAIL 照片日志成功
+PASS 小数续住拒绝 422
+FAIL 续住计费成功
+FAIL 离店结算成功
+FAIL 详情同步 checked_out+照片
+PASS 登录限流第6次 429
+RESULT target=workspace pass=23 fail=9
+{"target":"workspace","pass":23,"fail":9,"results":[{"name":"guest 读订单 401","ok":true},{"name":"fake admin 自报头 401","ok":true},{"name":"错密码登录 401","ok":true},{"name":"四账号登录发 token","ok":true},{"name":"宠物总数 150","ok":true},{"name":"房间总数 40","ok":true},{"name":"订单总数 >=190","ok":true},{"name":"喂养总数 >=760","ok":true},{"name":"房态日历 40 间","ok":false},{"name":"customer2 名下有 reserved 预订","ok":true},{"name":"customer 看他人预订 404","ok":true},{"name":"customer 取消他人预订 404","ok":true},{"name":"staff 看该预订 200 且未被取消","ok":true},{"name":"staff 新建预订 403（新建归 customer）","ok":true},{"name":"staff 取消预订 403（取消归 customer）","ok":true},{"name":"customer 列表只含自己（总数小于全量）","ok":true},{"name":"排序 desc + 分页 page2","ok":true},{"name":"非法排序方向 422","ok":true},{"name":"过去日期预订拒绝 422","ok":true},{"name":"新建预订成功且归属为创建者","ok":false},{"name":"他人取消新建预订 404","ok":false},{"name":"本人取消预订成功","ok":false},{"name":"客户入住登记 403（角色绑定）","ok":true},{"name":"入住登记成功","ok":false},{"name":"小数克数拒绝 422","ok":true},{"name":"照片路径穿越拒绝 422","ok":true},{"name":"照片日志成功","ok":false},{"name":"小数续住拒绝 422","ok":true},{"name":"续住计费成功","ok":false},{"name":"离店结算成功","ok":false},{"name":"详情同步 checked_out+照片","ok":false},{"name":"登录限流第6次 429","ok":true}]}
+EXIT_CODE=1 (workspace 缺口预期非0)

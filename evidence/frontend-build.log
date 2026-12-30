@@ -1,0 +1,19 @@
+
+added 31 packages in 5s
+
+4 packages are looking for funding
+  run `npm fund` for details
+
+> build
+> vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 10 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                  0.35 kB │ gzip:  0.30 kB
+dist/assets/index-luAznj5h.css   9.50 kB │ gzip:  2.68 kB
+dist/assets/index-CNf9phXT.js   97.56 kB │ gzip: 37.07 kB
+✓ built in 5.09s
+EXIT_CODE=0

@@ -1,0 +1,35 @@
+NOTE 截图前 migrate:fresh --seed 恢复种子态（订单190）
+
+  Dropping all tables ........................................... 71.66ms DONE
+
+   INFO  Preparing database.  
+
+  Creating migration table ...................................... 88.58ms DONE
+
+   INFO  Running migrations.  
+
+  0001_01_01_000000_create_users_table ......................... 735.46ms DONE
+  0001_01_01_000001_create_cache_table ......................... 361.85ms DONE
+  0001_01_01_000002_create_jobs_table .......................... 874.94ms DONE
+  2026_12_28_000001_create_domain_tables ............................. 1s DONE
+
+
+   INFO  Seeding database.  
+
+CHROME /home/hatch/.cache/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-linux64/chrome-headless-shell
+PASS 登录页无明文演示密码
+STAFF_STATE {"createDisabled":true,"petDisabled":true,"roomDisabled":true,"checkinDateDisabled":true,"cancelDisabled":true,"cancelTitle":"店员无取消权限，取消预订归客户","hint":"当前为店员账号：新建与取消预订归客户，表单已禁用；店员负责入住、喂养、照片、续住与结算。","bodyHasPassword":false,"bodyHasEnglishRole":false,"total":"190"}
+PASS 店员视角新建预订按钮禁用
+PASS 店员视角新建表单全禁用（宠物/房间/日期）
+PASS 店员视角禁用原因标明新建取消归客户
+PASS 店员视角取消按钮禁用并标原因
+PASS 页面无明文密码与英文混排权限说明
+SCREENSHOT frontend-desktop.png page=1440x3171 bytes=1006566
+TOUCH_390 {"count":78,"minH":44,"minW":44,"bad":[],"scrollW":390,"innerW":390}
+PASS 移动390触控目标高度全部>=44px count=78 minH=44 minW=44
+PASS 移动390无横向溢出 scrollW=390 innerW=390
+SCREENSHOT frontend-mobile.png page=390x10254 bytes=1029583
+CUSTOMER_STATE {"createDisabled":false,"petDisabled":false,"hint":"当前账号可新建预订，归属为创建者本人。","total":"95"}
+PASS 客户视角新建预订可用
+RESULT ui-probe pass=9 fail=0
+EXIT_CODE=0
